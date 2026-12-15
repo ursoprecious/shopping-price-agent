@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가격 알림 에이전트</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1a2129;--sub:#66717d;--line:#dfe4ea;--accent:#0b6bcb;--accent-ink:#fff;--chip:#ecf0f4;
+  --good:#1e7a46;--good-bg:#e1f3e8;--warn-bg:#fff4d6;--warn-ink:#7a5600;--down:#1e7a46;--up:#c0392b}
+@media not all /* 밝은 화면 고정 2026-12-04 */{:root{--bg:#12161a;--card:#1b2026;--ink:#e3e8ed;--sub:#97a2ad;--line:#2b323a;--accent:#5aa9f5;--accent-ink:#06121f;--chip:#242a31;
+  --good:#5fd394;--good-bg:#173226;--warn-bg:#3a3018;--warn-ink:#f2d27a;--down:#5fd394;--up:#ff8a7a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+header{padding:18px 24px 6px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+h1{font-size:20px;margin:0}
+.sub{color:var(--sub);font-size:13px}
+#engineState{margin-left:auto}
+main{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:16px;padding:12px 24px 40px}
+@media (max-width:900px){main{grid-template-columns:1fr;padding:12px 16px 40px}header{padding:16px 16px 4px}#engineState{margin-left:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h2{font-size:15px;margin:0 0 10px}
+.stack{display:grid;gap:16px;min-width:0;align-content:start}
+label{font-size:13px;color:var(--sub);display:block;margin:10px 0 4px}
+textarea,select,input[type=text],input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{resize:vertical}
+button{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13.5px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700;width:100%;padding:10px;margin-top:12px;font-size:15px}
+button:disabled{opacity:.5;cursor:default}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.hint{font-size:12px;color:var(--sub);margin-top:6px}
+.meta{font-size:13px;color:var(--sub);word-break:break-word}
+.err{color:#c0392b;white-space:pre-wrap;font-size:13px}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:6px 10px;font-size:13px;margin-top:8px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+.item h3{margin:0;font-size:16px}
+.price{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.badge{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:700;background:var(--chip);color:var(--sub);margin-right:4px}
+.badge.hit{background:var(--good-bg);color:var(--good)}
+.spark{grid-column:1/-1;width:100%;height:46px}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--sub)}
+.facts b{color:var(--ink);font-weight:600}
+.actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.panel{grid-column:1/-1;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-size:13.5px}
+.panel table{width:100%;border-collapse:collapse}
+.panel td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.panel td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.panel a{color:var(--accent)}
+.alt{padding:6px 0;border-bottom:1px solid var(--line)}
+.alt .diff{font-size:12.5px;color:var(--sub)}
+#alerts div{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;white-space:pre-wrap;word-break:break-word}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.ch span{border-radius:999px;padding:0 9px;font-size:12px;background:var(--chip)}
+.ch span.on{background:var(--good-bg);color:var(--good);font-weight:700}
+.trend-하락{color:var(--down)}.trend-상승{color:var(--up)}
+</style>
+</head>
+<body>
+<header>
+  <h1>가격 비교 · 쇼핑 에이전트</h1>
+  <span class="sub">9주차 · 최저가 추적 → 하락 알림 → 비슷하고 싼 대안</span>
+  <span class="sub" id="engineState">확인 중…</span>
+</header>
+<main>
+  <div class="stack">
+    <section class="card">
+      <h2>지켜볼 상품 더하기</h2>
+      <textarea id="text" rows="3" placeholder="예) 맥북프로14 M5 새 제품, 250만원 아래로 떨어지면 알려줘&#10;또는 상품 이름만: 삼성 오디세이 G5 27&#10;또는 주소: https://prod.danawa.com/info/?pcode=…"></textarea>
+      <div class="hint">문장으로 쓰면 LLM 이 검색어 · 목표가 · 뺄 낱말을 뽑습니다 (금액은 코드가 다시 계산). 다나와 상품 · 알라딘 상품 주소도 됩니다.</div>
+      <div class="row3">
+        <div><label for="target">목표가 (원)</label><input type="number" id="target" placeholder="선택"></div>
+        <div><label for="pct">하락률 %</label><input type="number" id="pct" placeholder="10"></div>
+        <div><label for="abs">하락액 (원)</label><input type="number" id="abs" placeholder="50000"></div>
+      </div>
+      <div class="hint">칸을 채우면 LLM 해석 없이 그대로 씁니다. 비우면 교안 예시값(10% · 5만 원 하락)이 기본입니다.</div>
+      <div id="enginePicker"></div>
+      <div class="meta">엔진은 부탁 문장을 읽을 때만 씁니다 (가격 조회 · 비교는 코드).</div>
+      <button class="primary" id="add">더하고 지금 확인</button>
+      <div class="err" id="addErr"></div><div id="addNote"></div>
+    </section>
+
+    <section class="card">
+      <h2>알림 · 자동 확인</h2>
+      <div class="ch" id="channels"></div>
+      <div class="hint" id="chHint"></div>
+      <div class="actions"><button id="testToast">알림 시험</button></div>
+      <label for="auto">자동 확인 (이 창이 열려 있는 동안)</label>
+      <select id="auto"><option value="0">끔</option><option value="3">3시간마다</option><option value="6">6시간마다</option><option value="12">12시간마다</option><option value="24">하루에 한 번</option></select>
+      <div class="hint" id="ruleHint"></div>
+    </section>
+
+    <section class="card">
+      <h2>보낸 알림</h2>
+      <div id="alerts" class="meta">불러오는 중…</div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <h2 style="margin:0">지켜보는 상품</h2>
+        <button id="checkAll" style="margin-left:auto">모두 지금 확인</button>
+      </div>
+      <div class="meta" id="progress"></div>
+    </section>
+    <div id="list" class="stack"></div>
+  </div>
+</main>
+<script src="/static/engine.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won = n => n == null ? '-' : Number(n).toLocaleString('ko-KR') + '원';
+const KIND = {search: '다나와 검색', danawa_product: '다나와 상품', aladin: '알라딘'};
+const post = (u, b) => fetch(u, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b || {})}).then(r => r.json());
+let ST;
+
+async function loadStatus() {
+  ST = await (await fetch('/api/status')).json();
+  EnginePicker.mount().then(() => { $('#engineState').textContent = EnginePicker.summary(); });  /* static/engine.js */
+  const names = {toast: 'Windows 알림', slack: 'Slack', email: '메일'};
+  $('#channels').innerHTML = Object.entries(ST.channels).map(([k, v]) => `<span class="${v ? 'on' : ''}">${names[k]} ${v ? '켜짐' : '꺼짐'}</span>`).join('');
+  $('#chHint').textContent = 'Slack · 메일은 .env 에 SLACK_WEBHOOK_URL / SMTP_USER · SMTP_APP_PASSWORD · ALERT_TO 를 넣으면 켜집니다 (README).';
+  $('#auto').value = String(ST.settings.auto_hours || 0);
+  $('#ruleHint').textContent = `같은 상품은 ${ST.min_interval_h}시간 안에 다시 긁지 않고(자동 확인), 같은 조건의 알림은 ${ST.cooldown_h}시간에 한 번까지만 보냅니다.`;
+}
+$('#auto').onchange = () => post('/api/settings', {auto_hours: $('#auto').value});
+$('#testToast').onclick = async e => { const r = await post('/api/test-toast'); e.target.textContent = '알림 시험: ' + Object.entries(r).map(([k, v]) => `${k} ${v}`).join(', '); };
+
+function spark(hist, target) {
+  if (hist.length < 2) return '<div class="meta spark" style="height:auto">기록 1개 — 확인할수록 그래프가 생깁니다</div>';
+  const ps = hist.map(h => h.price), lo = Math.min(...ps, target || Infinity), hi = Math.max(...ps);
+  const W = 600, H = 46, pad = 4, y = p => H - pad - (hi === lo ? 0.5 : (p - lo) / (hi - lo)) * (H - 2 * pad);
+  const pts = ps.map((p, i) => `${(i / (ps.length - 1) * (W - 2 * pad) + pad).toFixed(1)},${y(p).toFixed(1)}`).join(' ');
+  const t = target && target >= lo && target <= hi ? `<line x1="0" x2="${W}" y1="${y(target)}" y2="${y(target)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/>` : '';
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="가격 기록 그래프">${t}<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+async function load() {
+  const d = await (await fetch('/api/items')).json();
+  $('#list').innerHTML = d.items.length ? '' : '<section class="card meta">아직 없습니다. 왼쪽에서 상품을 더하세요.</section>';
+  for (const it of d.items) {
+    const last = it.last, el = document.createElement('section');
+    el.className = 'card item';
+    el.innerHTML = `
+      <div><h3>${esc(it.label)}</h3>
+        <span class="badge">${KIND[it.kind]}</span>${it.below_target ? '<span class="badge hit">목표가 도달</span>' : ''}
+        <div class="meta">${last ? `<a href="${esc(last.url)}" target="_blank" rel="noopener">${esc(last.name)}</a>` : '아직 확인 전'}</div></div>
+      <div class="price">${won(last && last.price)}<div class="meta" style="font-weight:400">${last ? esc(last.ts.replace('T', ' ').slice(5, 16)) + ' 확인' : ''}</div></div>
+      ${spark(it.history, it.target_price)}
+      <div class="facts"><span>목표가 <b>${won(it.target_price)}</b></span><span>최저 기록 <b>${won(it.lowest)}</b></span>
+        <span>하락 알림 <b>${it.drop_pct ?? '-'}% · ${won(it.drop_abs)}</b></span>
+        <span class="trend-${esc(it.trend.trend)}">추세 <b>${esc(it.trend.trend)}</b> <span title="${esc(it.trend.detail)}">(${esc(it.trend.detail)})</span></span>
+        ${it.kind === 'search' ? `<span>검색어 <b>${esc(it.query)}</b>${it.exclude.length ? ' · 제외 ' + esc(it.exclude.join(', ')) : ''}</span>` : ''}</div>
+      <div class="actions">
+        <button data-a="check">지금 확인</button>
+        ${it.kind === 'search' ? '<button data-a="cands">후보 보기</button>' : ''}
+        <button data-a="alts">비슷하고 싼 대안</button>
+        <button data-a="target">목표가 바꾸기</button>
+        <button data-a="off">그만 지켜보기</button></div>
+      <div class="panel" hidden></div>`;
+    el.querySelector('.actions').onclick = e => act(it, e.target.dataset.a, el);
+    $('#list').append(el);
+  }
+  $('#alerts').innerHTML = d.alerts.length ? d.alerts.map(a =>
+    `<div><b>${esc(a.ts.replace('T', ' ').slice(5, 16))}</b> · ${esc(a.label)} · ${won(a.price)}\n<span class="meta">${esc(a.message.split('\n').slice(2, -2).join(' '))} → ${esc(Object.entries(JSON.parse(a.channels || '{}')).map(([k, v]) => k + ' ' + v).join(', '))}</span></div>`).join('') : '아직 없습니다.';
+}
+
+async function runJob(id, label) {
+  for (;;) {
+    const j = await (await fetch('/api/job/' + id)).json();
+    $('#progress').textContent = j.done ? '' : `${label} … ${j.progress || ''}`;
+    if (j.done) return j;
+    await new Promise(r => setTimeout(r, 900));
+  }
+}
+
+async function act(it, a, el) {
+  const panel = el.querySelector('.panel');
+  if (a === 'check') {
+    const j = await runJob((await post('/api/check', {id: it.id})).id, it.label + ' 확인');
+    if (j.error) alert(j.error);
+    else showResult(j.result[0]);
+    load();
+  } else if (a === 'off') {
+    if (confirm(`'${it.label}' 을 그만 지켜볼까요? (기록은 남습니다)`)) { await post('/api/item/' + it.id, {active: 0}); load(); }
+  } else if (a === 'target') {
+    const v = prompt('새 목표가 (원, 비우면 없음)', it.target_price || '');
+    if (v !== null) { await post('/api/item/' + it.id, {target_price: v.replace(/\D/g, '')}); load(); }
+  } else if (a === 'cands') {
+    const d = await (await fetch('/api/candidates/' + it.id)).json();
+    panel.hidden = false;
+    panel.innerHTML = `<div class="meta">마지막 확인 때 걸러 낸 후보 ${d.items.length}개 (싼 순). '대안'을 누르면 그 상품을 기준으로 찾습니다.</div>
+      <table>${d.items.sort((x, y) => x.price - y.price).map(c => `<tr><td><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a></td>
+        <td class="num">${won(c.price)}${c.shops ? `<div class="meta">판매처 ${c.shops}</div>` : ''}</td><td><button data-base="${esc(c.pcode)}">대안</button></td></tr>`).join('')}</table>`;
+    panel.querySelectorAll('[data-base]').forEach(b => b.onclick = () => showAlts(it, panel, b.dataset.base));
+  } else if (a === 'alts') showAlts(it, panel);
+}
+
+async function showAlts(it, panel, base) {
+  panel.hidden = false; panel.innerHTML = '<div class="meta">찾는 중…</div>';
+  const d = await (await fetch(`/api/alternatives/${it.id}` + (base ? `?base=${base}` : ''))).json();
+  if (d.error) { panel.innerHTML = `<div class="err">${esc(d.error)}</div>`; return; }
+  panel.innerHTML = `<div class="meta">기준: <b>${esc(d.base.name)}</b> ${won(d.base.price)} · 후보 ${d.pool}개 중 더 싸고 비슷한 것 (TF-IDF 코사인 유사도)</div>` +
+    (d.alternatives.length ? d.alternatives.map(a => `<div class="alt"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>
+      — <b>${won(a.price)}</b> (${won(a.saving)} 절약 · 유사도 ${(a.similarity * 100).toFixed(0)}%)
+      <div class="diff">${a.only_base.length ? '기준에만: ' + esc(a.only_base.join(', ')) : ''}${a.only_alt.length ? ' · 대안에만: ' + esc(a.only_alt.join(', ')) : ''}</div></div>`).join('')
+      : '<div class="meta">기준보다 싸면서 충분히 비슷한 상품이 없습니다.</div>');
+}
+
+function showResult(r) {
+  const msg = r.skipped ? r.skipped : r.sent.length ? `알림 보냄: ${r.sent.join(' · ')}` :
+    r.held.length ? `조건은 맞지만 중복 방지로 안 보냄: ${r.held.join(' · ')}` : '알림 조건에 해당 없음';
+  $('#progress').textContent = `${won(r.price)} — ${msg}`;
+}
+
+$('#add').onclick = async () => {
+  $('#add').disabled = true; $('#addErr').textContent = ''; $('#addNote').innerHTML = '';
+  const r = await post('/api/add', {text: $('#text').value, target: $('#target').value, pct: $('#pct').value, abs: $('#abs').value, ...EnginePicker.value()});
+  if (r.error) { $('#addErr').textContent = r.error; $('#add').disabled = false; return; }
+  const j = await runJob(r.id, '더하는 중');
+  $('#add').disabled = false;
+  if (j.error) { $('#addErr').textContent = j.error; return; }
+  const it = j.result.item, f = j.result.first;
+  $('#addNote').innerHTML = `<div class="note">#${it.id} ${esc(it.label)} — 검색어 '${esc(it.query)}' · 목표가 ${won(it.target_price)}` +
+    (j.result.notes.length ? '<br>※ ' + j.result.notes.map(esc).join('<br>※ ') : '') +
+    (f.error ? `<br><b>첫 확인 실패:</b> ${esc(f.error)}` : `<br>지금 ${won(f.price)} — ${f.sent && f.sent.length ? '알림 보냄' : '알림 조건 아님'}`) + '</div>';
+  $('#text').value = ''; load();
+};
+$('#checkAll').onclick = async e => {
+  e.target.disabled = true;
+  const j = await runJob((await post('/api/check', {})).id, '모두 확인');
+  e.target.disabled = false;
+  const r = j.result || [];
+  $('#progress').textContent = `${r.length}개 확인 · 알림 ${r.filter(x => x.sent && x.sent.length).length}개 · 실패 ${r.filter(x => x.error).length}개`;
+  load();
+};
+loadStatus(); load();
+</script>
+</body>
+</html>

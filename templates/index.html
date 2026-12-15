@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<!-- 2026-12-04 밝은 색으로 바꿈 (실습\밝은화면_바꾸기.py). 원본: index.html.bak_20261204_밝게2 -->
+<!-- 2026-11-06 Stitch 시안(웹앱\stitch_1_6) 화면. 모양은 시안 class 그대로, 값은 전부 /api/* 실제 데이터 (data\shop.db).
+     시안의 예시 상품 8개 · 가격 · 그래프 · 대안 · 35/35 PASS · 쿠팡/네이버/11번가는 남기지 않았습니다 — 실제 수집처는 다나와 · 알라딘.
+     예전 화면: /classic -->
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>쇼핑 에이전트 · 9주차</title>
+<link href="/static/vendor/fonts.css" rel="stylesheet"/>
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+.r-wrap{overflow-wrap:anywhere}.r-pre{white-space:pre-wrap;overflow-wrap:anywhere}
+section[id]{scroll-margin-top:6rem}
+</style><script src="/static/vendor/tailwindcss.js"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#f8f9ff","on-secondary-fixed":"#002114","surface-container-highest":"#d3e4fe","on-surface":"#0b1c30","surface-container":"#e5eeff","on-tertiary-fixed-variant":"#6e3900","on-primary":"#ffffff","on-secondary":"#ffffff","primary-container":"#5470c4","primary-fixed":"#dae2ff","secondary-fixed":"#85f8c4","secondary":"#006c4a","on-surface-variant":"#45464e","error-container":"#ffdad6","tertiary-container":"#462200","tertiary":"#281100","inverse-on-surface":"#eaf1ff","on-secondary-fixed-variant":"#005137","on-tertiary-fixed":"#2f1500","on-primary-container":"#eef1ff","surface-variant":"#d3e4fe","on-tertiary-container":"#dc790a","on-error-container":"#93000a","background":"#f8f9ff","tertiary-fixed":"#ffdcc3","outline-variant":"#c6c6cf","tertiary-fixed-dim":"#ffb77d","secondary-fixed-dim":"#68dba9","error":"#ba1a1a","secondary-container":"#82f5c1","surface-dim":"#cbdbf5","primary-fixed-dim":"#bac5ee","inverse-surface":"#213145","surface-container-low":"#eff4ff","primary":"#3654a5","on-error":"#ffffff","inverse-primary":"#bac5ee","on-primary-fixed":"#0d1a39","surface-tint":"#3654a5","on-secondary-container":"#00714e","surface-container-lowest":"#ffffff","surface-bright":"#f8f9ff","on-background":"#0b1c30","surface-container-high":"#dce9ff","outline":"#76777f","on-tertiary":"#ffffff","on-primary-fixed-variant":"#3a4667"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","space-md":"1rem","margin-mobile":"1rem","space-xs":"0.25rem","gutter":"1.5rem","space-xl":"2rem","space-lg":"1.5rem","gutter-mobile":"0.75rem","margin":"2rem"},fontFamily:{"label-md":["Plus Jakarta Sans","Malgun Gothic"],"metric-display":["Plus Jakarta Sans","Malgun Gothic"],"headline-xl-mobile":["Plus Jakarta Sans","Malgun Gothic"],"title-sm":["Plus Jakarta Sans","Malgun Gothic"],"headline-md":["Plus Jakarta Sans","Malgun Gothic"],"headline-lg":["Plus Jakarta Sans","Malgun Gothic"],"body-md":["Plus Jakarta Sans","Malgun Gothic"],"body-sm":["Plus Jakarta Sans","Malgun Gothic"],"body-lg":["Plus Jakarta Sans","Malgun Gothic"],"headline-xl":["Plus Jakarta Sans","Malgun Gothic"],"label-sm":["Plus Jakarta Sans","Malgun Gothic"]},fontSize:{"label-md":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"-0.005em","fontWeight":"600"}],"metric-display":["1.875rem",{"lineHeight":"2.25rem","letterSpacing":"-0.03em","fontWeight":"800"}],"headline-xl-mobile":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.02em","fontWeight":"700"}],"title-sm":["1rem",{"lineHeight":"1.5rem","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["0.875rem",{"lineHeight":"1.375rem","letterSpacing":"-0.005em","fontWeight":"400"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["1rem",{"lineHeight":"1.625rem","letterSpacing":"-0.01em","fontWeight":"400"}],"headline-xl":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.025em","fontWeight":"700"}],"label-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased">
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-lg min-w-0"><button class="lg:hidden p-1" id="asideOpen" title="메뉴" type="button"><span class="material-symbols-outlined text-[22px]">menu</span></button><div class="flex items-center gap-space-sm min-w-0"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0"><span class="material-symbols-outlined text-[22px]">insights</span></div><div class="min-w-0"><div class="flex items-center gap-space-xs"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">쇼핑 에이전트</span><span class="px-space-xs py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm">9주차</span></div><div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="truncate">http://127.0.0.1:8826 • 이 PC 에서만 열림</span></div></div></div><div class="hidden xl:flex items-center gap-space-sm pl-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low" title="부탁 문장을 해석하는 엔진 — 상품 이름 · 주소만 넣으면 LLM 을 안 씀"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">neurology</span><div class="flex items-center gap-1" id="hdrEngines"></div></div><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant" id="hdrChannels">…</div></div></div><div class="flex items-center gap-space-md shrink-0"><div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">schedule</span><span id="hdrAuto">자동 확인 …</span></div><button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary transition-all font-label-md text-label-md shadow-sm disabled:opacity-60" data-checkall="1" type="button"><span class="material-symbols-outlined text-[18px]">sync</span><span class="hidden sm:inline">모두 지금 확인</span></button><div class="hidden sm:flex w-8 h-8 rounded-full bg-primary items-center justify-center shrink-0" title="이 PC 전용"><span class="material-symbols-outlined text-on-primary text-[18px]">computer</span></div></div></div></header>
+<aside class="fixed left-0 top-20 bottom-0 w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.03)] z-40 hidden lg:flex flex-col justify-between py-space-lg px-space-md" id="aside"><div class="flex flex-col gap-space-lg"><div class="px-space-sm flex items-center justify-between"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Monitoring Console</span><button class="lg:hidden p-1 text-outline" id="asideClose" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><nav class="flex flex-col gap-space-xs" id="nav"><a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-nav="watch" href="#watch"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">view_list</span><span class="font-label-md text-label-md">추적 목록 및 알림</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold" id="navCount">0</span></a><a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-nav="add" href="#add"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">playlist_add</span><span class="font-label-md text-label-md">새 상품/자연어 등록</span></div><span class="material-symbols-outlined text-[16px] text-outline">add</span></a><a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-nav="alts" href="#alts"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">compare_arrows</span><span class="font-label-md text-label-md">대안 비교 및 스펙 분석</span></div><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">TF-IDF</span></a><a class="flex items-center justify-between px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-nav="diag" href="#diag"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="font-label-md text-label-md">시스템 및 점검 로그</span></div><span class="w-2.5 h-2.5 rounded-full bg-outline-variant" id="navDiagDot"></span></a></nav></div><div class="flex flex-col gap-space-sm p-space-sm rounded-xl bg-surface-container-lowest shadow-sm"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant truncate" id="dbPath" title="">data\shop.db</span><span class="font-label-sm text-label-sm text-secondary font-bold shrink-0" id="dbSize">…</span></div><div class="font-body-sm text-body-sm text-on-surface-variant" id="dbCounts">…</div><div class="flex items-center justify-between font-body-sm text-body-sm text-outline gap-2"><span class="truncate">수집처: 다나와 · 알라딘</span><span class="shrink-0" id="dbLast">…</span></div></div></aside>
+<div class="lg:pl-72"><main class="w-full pt-20 px-margin-mobile md:px-margin pb-space-xl bg-surface"><div class="flex flex-col w-full gap-space-lg pt-space-md"><div class="hidden p-space-md rounded-xl bg-error-container text-on-error-container font-body-sm text-body-sm flex items-start gap-2" id="healthBar"></div>
+
+<section class="flex flex-col gap-space-md" id="watch">
+<div class="hidden items-start gap-2 px-space-md py-2.5 rounded-lg font-body-sm text-body-sm shadow-sm" id="demoBar" style="background:#fef3c7;color:#78350f;border:1px solid #f59e0b"><span class="material-symbols-outlined text-[18px] shrink-0">science</span><div><b>가상 가격 시연 모드</b> — 상품 이름 · 사양 · 가격은 모두 <b>지어낸 더미 값</b>이고, 실제 쇼핑몰(다나와 · 알라딘)에 요청하지 않습니다. 부탁 해석 · 금액 대조 · 거르기 · 하락 감지 · 중복 방지 · 대안 추천은 실제 코드 그대로입니다.</div></div>
+<div class="hidden" id="demoPill" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;background:#b45309;color:#fff;font:700 15px/1.2 'Malgun Gothic',sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none">가상 가격 (더미) · 실제 쇼핑몰 아님</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm px-space-md py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm shadow-sm" id="ribbon"></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md" id="metrics"></div>
+</section>
+
+<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md relative overflow-hidden" id="add">
+<div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-surface-container-high/60 blur-3xl pointer-events-none"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm z-10">
+<div><div class="flex flex-wrap items-center gap-space-xs"><span class="font-headline-md text-headline-md text-on-surface font-bold">가격 감시 등록</span><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">LLM 해석 + 코드 금액 대조</span></div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">부탁 문장 · 상품 이름 · 다나와/알라딘 상품 주소 중 하나. 문장일 때만 LLM 이 검색어 · 목표가 · 뺄 낱말을 뽑고, 금액은 코드가 다시 계산해 다르면 코드 값을 씁니다.</p></div>
+<div class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm shrink-0 max-w-full" id="validationBadge"><span class="material-symbols-outlined text-[18px] text-secondary">psychology</span><span class="r-wrap" id="badgeText">아직 등록하지 않음</span></div>
+</div>
+<div class="flex flex-col lg:flex-row items-stretch gap-space-sm z-10">
+<div class="relative flex-1"><span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-[20px] text-outline">search</span><input class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-surface text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-2 focus:ring-primary shadow-inner" id="q" placeholder="예: 갤럭시 S25 울트라 256GB 새 제품, 130만원 이하로 떨어지면 알려줘 — 또는 다나와 상품 주소" type="text"/></div>
+<button class="px-space-xl py-3.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs shadow-md shrink-0 transition-transform active:scale-[0.99] disabled:opacity-60" id="addBtn" type="button"><span class="material-symbols-outlined text-[20px]" id="addIco">bolt</span><span id="addText">등록하고 바로 최저가 확인</span></button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm z-10">
+<label class="flex flex-col gap-1 font-label-sm text-label-sm text-on-surface-variant">목표가 (원 · 비우면 문장에서)<input class="px-3 py-2 rounded-lg bg-surface font-body-md text-body-md text-on-surface shadow-inner focus:outline-none focus:ring-2 focus:ring-primary" id="target" inputmode="numeric" placeholder="예: 250000"/></label>
+<label class="flex flex-col gap-1 font-label-sm text-label-sm text-on-surface-variant">직전보다 % 하락 (기본 10)<input class="px-3 py-2 rounded-lg bg-surface font-body-md text-body-md text-on-surface shadow-inner focus:outline-none focus:ring-2 focus:ring-primary" id="pct" inputmode="decimal" placeholder="10"/></label>
+<label class="flex flex-col gap-1 font-label-sm text-label-sm text-on-surface-variant">직전보다 원 하락 (기본 50,000)<input class="px-3 py-2 rounded-lg bg-surface font-body-md text-body-md text-on-surface shadow-inner focus:outline-none focus:ring-2 focus:ring-primary" id="abs" inputmode="numeric" placeholder="50000"/></label>
+<div class="flex flex-col gap-1 font-label-sm text-label-sm text-on-surface-variant"><span>해석 엔진 · 모델</span><div class="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-surface shadow-inner"><select class="bg-transparent font-body-sm text-body-sm text-on-surface focus:outline-none w-full" id="model"></select></div><div class="flex flex-wrap gap-1" id="engTile"></div><div class="hidden" id="engSelects"><select id="engine"></select></div></div>
+</div>
+<p class="font-body-sm text-body-sm text-error hidden r-pre z-10" id="addError"></p>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-2 text-on-surface-variant font-label-sm text-label-sm z-10">
+<div class="flex items-center gap-space-xs flex-wrap" id="examples"><span class="text-outline font-medium">입력 예시 (README):</span></div>
+<div class="flex items-center gap-1 text-outline font-body-sm text-body-sm" id="ruleLine"></div>
+</div>
+</section>
+
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-space-sm"><span class="font-headline-lg text-headline-lg font-bold text-on-surface">감시 대상 목록</span><span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm" id="listCount">…</span></div>
+<div class="flex items-center gap-space-xs"><span class="font-body-sm text-body-sm text-on-surface-variant">정렬:</span><select class="bg-surface-container-low px-2 py-1 rounded-lg font-label-sm text-label-sm text-on-surface focus:outline-none cursor-pointer" id="sort"><option value="target">목표가에 가까운 순</option><option value="drop">처음 대비 많이 내린 순</option><option value="new">최근 등록 순</option></select></div></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg" id="cards"></div>
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-secondary">notifications_active</span><span class="font-title-sm text-title-sm text-on-surface">보낸 알림 기록 (alert_history)</span></div><div class="flex flex-col gap-1" id="alertList"></div></div>
+</section>
+
+<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md" id="alts">
+<div class="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-space-sm">
+<div><div class="flex flex-wrap items-center gap-space-xs"><span class="font-headline-lg text-headline-lg font-bold text-on-surface">비슷하면서 더 싼 대안 (TF-IDF · 코사인 유사도)</span><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold" id="simBadge">…</span></div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">마지막 확인 때 모은 후보의 상품명 + 스펙 글자(2~4글자 묶음)를 벡터로 바꿔 기준 상품과 비교합니다. 성능이 '몇 % 보존'되는지는 계산하지 않습니다 — 스펙 글자가 무엇이 다른지만 보여 줍니다.</p></div>
+<div class="px-space-md py-2 rounded-xl bg-surface-container-high flex flex-col sm:flex-row sm:items-center gap-space-sm shrink-0 max-w-full"><span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">기준:</span><select class="bg-transparent font-label-md text-label-md font-bold text-on-surface focus:outline-none max-w-full" id="altItem"></select><select class="bg-transparent font-label-sm text-label-sm text-on-surface-variant focus:outline-none max-w-full hidden" id="altBase"></select><button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm shrink-0 disabled:opacity-60" id="altGo" type="button">대안 찾기</button></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md" id="altCards"></div>
+</section>
+
+<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md" id="diag">
+<div class="flex items-center justify-between flex-wrap gap-space-sm"><div class="flex items-center gap-space-sm"><span class="w-3 h-3 rounded-full bg-outline-variant" id="diagDot"></span><span class="font-headline-md text-headline-md font-bold text-on-surface" id="diagTitle">시스템 점검 (_점검.py)</span></div><div class="flex items-center gap-space-xs font-mono text-outline font-label-sm text-label-sm"><span>임시 DB · 알림 안 보냄</span><span>•</span><span>사이트 확인은 인터넷</span><button class="ml-2 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm disabled:opacity-60" data-selfcheck="1" type="button">점검 돌리기</button></div></div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-space-sm font-label-sm text-label-sm" id="groups"></div>
+<div class="p-space-md rounded-xl bg-primary text-on-primary font-mono text-[12px] leading-relaxed overflow-x-auto shadow-inner"><div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-primary-container text-on-primary-container"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span><span>python _점검.py</span></span><span id="termMeta"></span></div><div class="mt-2 flex flex-col gap-0.5 text-on-primary r-pre max-h-80 overflow-y-auto" id="term"></div></div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary-container">event_repeat</span><span class="font-title-sm text-title-sm">창을 닫아도 매일 확인 (작업 스케줄러)</span></div><div class="font-body-sm text-body-sm text-on-surface-variant flex flex-col gap-1" id="sched"></div></div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-error">build_circle</span><span class="font-title-sm text-title-sm" id="fixTitle">만들면서 고친 것 (README)</span></div><div class="flex flex-col gap-1.5 max-h-96 overflow-y-auto" id="fixes"></div></div>
+</div>
+<details class="p-space-md rounded-xl bg-surface-container-low"><summary class="cursor-pointer font-title-sm text-title-sm">한계 — README 에서 그대로</summary><div class="grid grid-cols-1 lg:grid-cols-2 gap-2 mt-space-sm" id="limits"></div></details>
+</section>
+
+</div></main></div>
+
+<script src="/static/engine.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong class="text-on-surface">$1</strong>').replace(/`(.+?)`/g, '<code class="font-mono">$1</code>');
+const api = async (u, opt) => { const r = await fetch(u, opt); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || `${u} → ${r.status}`); return j; };
+const post = (u, body) => api(u, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+const won = n => n == null ? '—' : Number(n).toLocaleString('ko-KR') + '원';
+const ago = ts => { if (!ts) return '기록 없음'; const s = (Date.now() - new Date(ts)) / 1000; return s < 60 ? '방금' : s < 3600 ? `${Math.floor(s / 60)}분 전` : s < 86400 ? `${Math.floor(s / 3600)}시간 전` : `${Math.floor(s / 86400)}일 전`; };
+const SHORT = {ollama: 'Ollama', openai: 'OpenAI', gemini: 'Gemini', claude: 'Claude'};
+const KEY_NAME = {openai: 'OPENAI_API_KEY', gemini: 'GEMINI_API_KEY', claude: 'ANTHROPIC_API_KEY'};
+const KIND = {search: '다나와 검색', danawa_product: '다나와 상품', aladin: '알라딘 상품'};
+const COND = {target: '목표가', abs: '금액 하락', pct: '비율 하락'};
+const EXAMPLES = ['갤럭시 S25 울트라 256GB 새 제품, 130만원 이하로 떨어지면 알려줘', '맥북프로14 M5 새 제품, 250만원 아래로 떨어지면 알려줘', '삼성 오디세이 G5 27', 'https://prod.danawa.com/info/?pcode=18633203'];
+const S = {status: null, engines: null, items: [], alerts: [], notes: null, open: {}, cands: {}, edit: null, busy: false};
+let READY = false;
+
+function eng() { return EnginePicker.value(); }
+
+/* ───────── 머리 줄 · 옆 칸 · 맨 위 ───────── */
+function renderTop() {
+  const st = S.status || {}, db = st.db || {}, ch = st.channels || {}, v = eng(), s = st.settings || {};
+  $('#hdrEngines').innerHTML = (S.engines?.engines || []).map(e => { const act = e.id === v.engine; return `<button class="px-2 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-1 ${act ? 'bg-primary text-on-primary' : e.ready ? 'text-on-surface-variant hover:text-on-surface' : 'text-outline'}" data-engine="${e.id}" ${e.ready ? `data-eng="${e.id}"` : `data-needkey="${e.id}"`} title="${esc(e.ready ? e.note : e.why + ' — 눌러서 키 넣는 법')}" type="button">${e.ready ? '' : '<span class="material-symbols-outlined text-[12px]">key_off</span>'}${SHORT[e.id]}${act ? ' ' + esc(v.model) : ''}</button>`; }).join('');
+  $('#engTile').innerHTML = (S.engines?.engines || []).map(e => { const act = e.id === v.engine; return `<button class="px-1.5 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-0.5 ${act ? 'bg-primary text-on-primary' : e.ready ? 'bg-surface-container text-on-surface-variant' : 'bg-surface-container text-outline'}" data-engine="${e.id}" ${e.ready ? `data-eng="${e.id}"` : `data-needkey="${e.id}"`} type="button">${e.ready ? '' : '<span class="material-symbols-outlined text-[11px]">key_off</span>'}${SHORT[e.id]}</button>`; }).join('');
+  $('#hdrChannels').innerHTML = `<span class="material-symbols-outlined text-[16px] ${ch.toast ? 'text-secondary' : 'text-outline'}">notifications_active</span><span>Windows 알림</span><span class="text-outline-variant">•</span><span class="${ch.slack ? 'text-secondary' : 'text-outline'}">Slack ${ch.slack ? '켜짐' : '꺼짐'}</span><span class="text-outline-variant">•</span><span class="${ch.email ? 'text-secondary' : 'text-outline'}">메일 ${ch.email ? '켜짐' : '꺼짐'}</span>`;
+  const SH = st.source_health || {}, broken = Object.entries(SH).filter(([, h]) => h.fail_streak > 0);
+  $('#healthBar').classList.toggle('hidden', !broken.length);
+  $('#healthBar').innerHTML = broken.length ? `<span class="material-symbols-outlined text-[18px] shrink-0">report</span><div><b>가격을 못 읽고 있습니다</b> — ${broken.map(([k, h]) => `${esc(k)}: 연속 ${h.fail_streak}번 실패 (마지막 성공 ${h.last_ok ? ago(h.last_ok) : '기록 없음'}) · ${esc(h.msg || '')}`).join(' / ')}<div class="mt-1">쇼핑몰이 화면을 바꾸면 이렇게 됩니다. 이 동안에는 가격이 떨어져도 알림이 오지 않습니다. 진단 화면에서 <b>점검 돌리기</b>를 눌러 어느 단계가 깨졌는지 보세요.</div></div>` : '';
+  const DEMO = !!st.demo;   /* 2026-12-02 가상 가격 시연 모드 */
+  $('#demoBar').classList.toggle('hidden', !DEMO); $('#demoBar').classList.toggle('flex', DEMO);
+  $('#demoPill').classList.toggle('hidden', !DEMO);
+  if (DEMO) { KIND.search = '가상 가격 검색'; const a = [...document.querySelectorAll('#aside span.truncate')].find(e => e.textContent.startsWith('수집처')); if (a) a.textContent = '수집처: 가상 가격 (더미)'; }
+  $('#hdrAuto').textContent = s.auto_hours ? `자동 확인: ${s.auto_hours}시간마다 (창이 열린 동안)` : '자동 확인 꺼짐';
+  const active = S.items.filter(i => i.active);
+  $('#navCount').textContent = active.length;
+  $('#dbSize').textContent = `${db.kb ?? 0}KB`;
+  $('#dbPath').textContent = db.path || 'data\\shop.db'; $('#dbPath').title = db.path || '';
+  $('#dbCounts').textContent = `상품 ${db.items ?? 0}${db.paused ? ` (멈춤 ${db.paused})` : ''} · 가격 기록 ${db.prices ?? 0} · 알림 ${db.alerts ?? 0}`;
+  $('#dbLast').textContent = db.last_price ? `확인 ${ago(db.last_price)}` : '확인 기록 없음';
+  const L = st.last_check, lr = st.last_run;
+  $('#navDiagDot').className = `w-2.5 h-2.5 rounded-full ${!L ? 'bg-outline-variant' : L.failed ? 'bg-error' : 'bg-secondary-fixed-dim'}`;
+  $('#ribbon').innerHTML = `<div class="flex items-center gap-space-md flex-wrap"><span class="flex items-center gap-1.5 font-bold text-on-surface"><span class="w-2 h-2 rounded-full bg-secondary"></span>SQLite <code class="font-mono text-[11px] break-all">${esc(db.path || 'data\\shop.db')}</code> · 상품 ${db.items ?? 0} · 기록 ${db.prices ?? 0}</span><span class="text-outline-variant">|</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] ${L ? (L.failed ? 'text-error' : 'text-secondary') : 'text-outline'}">verified</span>점검 <code class="px-1 py-0.5 rounded bg-surface-container font-mono text-[11px] text-on-surface">_점검.py</code> ${L ? `${L.passed}/${(L.passed ?? 0) + (L.failed ?? 0)} 통과 (${esc(L.at)})` : '화면에서 돌린 기록 없음'}</span><span class="text-outline-variant">|</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary-container">shield</span>문장 해석: ${v.engine === 'ollama' ? `로컬 Ollama <span class="font-bold text-on-surface">${esc(v.model)}</span> (글이 PC 밖으로 안 나감)` : `<span class="font-bold text-error">${SHORT[v.engine]} API</span> (글이 그 회사로)`} · ${st.demo ? '가격은 <b>가상 더미</b> (쇼핑몰에 요청 안 함)' : '가격 수집은 다나와 · 알라딘에 요청'}</span></div>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm"><span class="material-symbols-outlined text-[15px] text-outline">history</span><span>${lr ? `마지막 '모두 확인': ${ago(lr.at)} (성공 ${lr.ok} / 실패 ${lr.failed} / 알림 ${lr.sent})` : `마지막 가격 확인: ${ago(db.last_price)}`}</span></div>`;
+  /* 지표 */
+  const below = active.filter(i => i.below_target);
+  const changes = active.filter(i => i.history.length >= 2).map(i => i.history[0].price - i.last.price);
+  const avgChange = changes.length ? changes.reduce((a, b) => a + b, 0) / changes.length : null;
+  const next = st.next_auto ? Math.max(0, Math.round((st.next_auto * 1000 - Date.now()) / 60000)) : null;
+  $('#metrics').innerHTML = `
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">추적 중인 상품</span><span class="p-1 rounded-md bg-surface-container text-on-surface"><span class="material-symbols-outlined text-[18px]">inventory_2</span></span></div><div class="mt-2 flex items-baseline gap-space-xs"><span class="font-metric-display text-metric-display text-on-surface">${active.length}</span><span class="font-label-md text-label-md text-on-surface-variant">개 상품</span></div><div class="mt-1 flex items-center gap-1 font-body-sm text-body-sm ${active.some(i => !i.last) ? 'text-error' : 'text-secondary'}"><span class="material-symbols-outlined text-[16px]">${active.some(i => !i.last) ? 'error' : 'check_circle'}</span><span>${active.length ? `가격 있음 ${active.filter(i => i.last).length} / ${active.length}` : '아직 없음 — 아래에서 등록'}</span></div></div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden"><div class="absolute -right-4 -bottom-4 w-16 h-16 rounded-full bg-secondary-container/40 pointer-events-none"></div><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">목표가 이하</span><span class="px-2 py-0.5 rounded-full ${below.length ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-outline'} font-label-sm text-label-sm font-bold">${below.length}건</span></div><div class="mt-2 flex items-baseline gap-space-xs"><span class="font-metric-display text-metric-display ${below.length ? 'text-secondary' : 'text-on-surface'}">${below.length}</span><span class="font-label-md text-label-md text-on-surface-variant">건 (마지막 확인 기준)</span></div><div class="mt-1 font-body-sm text-body-sm text-on-surface truncate">${below.length ? below.map(i => esc(i.label)).join(', ') : '목표가에 닿은 상품 없음'}</div></div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">중복 방지 (${st.cooldown_h}시간)</span><span class="p-1 rounded-md bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">timer</span></span></div><div class="mt-2 flex items-baseline gap-space-xs"><span class="font-metric-display text-metric-display text-on-surface">${db.alerts_24h ?? 0}</span><span class="font-label-md text-label-md text-on-surface-variant">건 최근 ${st.cooldown_h}시간 안에 보냄</span></div><div class="mt-1 font-body-sm text-body-sm text-on-surface-variant"><span>같은 상품 · 같은 조건은 그동안 다시 안 보냄</span></div></div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">처음 확인 대비 변화</span><span class="p-1 rounded-md bg-surface-container-high text-on-tertiary-fixed-variant"><span class="material-symbols-outlined text-[18px]">savings</span></span></div><div class="mt-2 flex items-baseline gap-space-xs"><span class="font-metric-display text-metric-display text-on-surface">${avgChange == null ? '—' : (avgChange >= 0 ? '-' : '+') + Math.abs(Math.round(avgChange)).toLocaleString('ko-KR')}</span><span class="font-label-md text-label-md text-on-surface-variant">${avgChange == null ? '' : '원 (평균)'}</span></div><div class="mt-1 font-body-sm text-body-sm ${avgChange > 0 ? 'text-secondary' : 'text-on-surface-variant'} flex items-center gap-0.5"><span class="material-symbols-outlined text-[15px]">${avgChange > 0 ? 'trending_down' : 'horizontal_rule'}</span><span>${changes.length ? `두 번 이상 확인한 ${changes.length}개 기준 (출고가 아님)` : '두 번 이상 확인해야 계산'}</span></div></div>
+<div class="p-space-md rounded-xl bg-surface-container-high shadow-sm flex flex-col justify-between"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface font-bold">자동 확인</span><label class="relative inline-flex items-center cursor-pointer"><input ${s.auto_hours ? 'checked' : ''} class="sr-only peer" id="autoToggle" type="checkbox"/><div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div></label></div>
+<div class="mt-2"><div class="font-label-md text-label-md text-on-surface flex items-center gap-1"><select class="bg-transparent focus:outline-none" id="autoHours">${[1, 3, 6, 12, 24].map(h => `<option value="${h}" ${(s.auto_hours || 6) == h ? 'selected' : ''}>${h}시간</option>`).join('')}</select>마다 ${s.auto_hours ? '켜짐' : '꺼짐'}</div><div class="font-body-sm text-body-sm text-on-surface-variant">${s.auto_hours ? (next != null ? `다음 확인: ${next >= 60 ? Math.floor(next / 60) + '시간 ' : ''}${next % 60}분 후` : '첫 확인: 1분 안') + ' · 창을 닫으면 멈춤' : '창이 열린 동안만 돎'}</div></div>
+<button class="mt-2 w-full py-1.5 px-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 transition-all shadow-sm disabled:opacity-60" data-checkall="1" type="button"><span class="material-symbols-outlined text-[16px]">cached</span><span>지금 ${active.length}개 확인</span></button></div>`;
+}
+
+/* ───────── 등록 ───────── */
+function renderAddMeta() {
+  const R = S.status?.rules || {};
+  $('#examples').innerHTML = '<span class="text-outline font-medium">입력 예시 (README):</span>' + EXAMPLES.map(x => `<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors r-wrap text-left" data-ex="${esc(x)}" type="button">"${esc(x.length > 40 ? x.slice(0, 40) + '…' : x)}"</button>`).join('');
+  $('#ruleLine').innerHTML = `<span class="material-symbols-outlined text-[15px]">auto_fix_high</span><span>거르기: 카탈로그 상품만 · 검색어 낱말 모두 포함 · 중앙값 ${Math.round((R.outlier || 0) * 100)}% 미만 제외 · 기본 제외 낱말 ${(R.default_exclude || []).join(' ')}</span>`;
+}
+
+$('#addBtn').onclick = async () => {
+  const text = $('#q').value.trim(), err = m => { $('#addError').textContent = m; $('#addError').classList.remove('hidden'); };
+  $('#addError').classList.add('hidden');
+  if (!text) return err('상품 이름 · 부탁 문장 · 상품 주소 중 하나를 넣어 주세요.');
+  $('#addBtn').disabled = true; $('#addIco').textContent = 'progress_activity'; $('#addIco').classList.add('animate-spin'); $('#addText').textContent = '해석 · 첫 확인 중…';
+  try {
+    const r = await post('/api/add', {text, target: $('#target').value.replace(/,/g, ''), pct: $('#pct').value, abs: $('#abs').value.replace(/,/g, ''), ...eng()});
+    const j = await waitJob(r.id);
+    if (j.error) throw new Error(j.error);
+    const it = j.result.item, f = j.result.first || {};
+    $('#badgeText').innerHTML = `#${it.id} ${esc(it.label)} · 검색어 '${esc(it.query)}'${it.target_price ? ` · 목표가 ${won(it.target_price)}` : ''}${j.result.notes.length ? ' · <b class="text-error">' + j.result.notes.map(esc).join(' / ') + '</b>' : ' · 금액 대조 일치'}${f.error ? ` · <b class="text-error">첫 확인 실패: ${esc(f.error)}</b>` : f.price ? ` · 지금 ${won(f.price)}` : ''}`;
+    $('#validationBadge').className = `flex items-center gap-space-xs px-space-md py-1.5 rounded-lg ${f.error ? 'bg-error-container text-on-error-container' : 'bg-secondary-container text-on-secondary-container'} font-label-sm text-label-sm shrink-0 max-w-full`;
+    $('#q').value = ''; $('#target').value = ''; $('#pct').value = ''; $('#abs').value = '';
+    await refresh();
+  } catch (e) { err('등록하지 못했습니다: ' + e.message); }
+  $('#addBtn').disabled = false; $('#addIco').textContent = 'bolt'; $('#addIco').classList.remove('animate-spin'); $('#addText').textContent = '등록하고 바로 최저가 확인';
+};
+
+async function waitJob(id, onProg) {
+  for (;;) { const j = await api('/api/job/' + id); if (onProg) onProg(j.progress); if (j.done) return j; await new Promise(r => setTimeout(r, 900)); }
+}
+
+/* ───────── 카드 ───────── */
+function spark(hist, color) {
+  const p = hist.map(h => h.price); if (p.length < 2) return '<span class="font-body-sm text-body-sm text-outline">기록 2개부터 그래프</span>';
+  const mn = Math.min(...p), mx = Math.max(...p), W = 144, H = 40, y = v => mx === mn ? 20 : 4 + (1 - (v - mn) / (mx - mn)) * 32;
+  const pts = p.map((v, i) => `${(i / (p.length - 1) * W).toFixed(1)},${y(v).toFixed(1)}`);
+  return `<svg class="w-full h-full overflow-visible" viewBox="0 0 144 40"><path d="M ${pts.join(' L ')}" fill="none" stroke="${color}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="${W}" cy="${y(p[p.length - 1]).toFixed(1)}" fill="${color}" r="3.5"></circle></svg>`;
+}
+
+function card(i) {
+  const st = S.status || {}, last = i.last, t = i.trend || {};
+  const accent = i.below_target ? 'bg-secondary' : !i.active ? 'bg-outline-variant' : '';
+  const la = i.last_alert, coolLeft = la ? Math.max(0, st.cooldown_h * 3600 - (Date.now() - new Date(la.ts)) / 1000) : 0;
+  const chip = !i.active ? '<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm font-semibold">멈춤</span>'
+    : i.below_target ? '<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">notifications_active</span>목표가 이하</span>'
+    : !last ? '<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">가격 없음</span>'
+    : i.target_price && last.price <= i.target_price * 1.01 ? '<span class="px-2 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold">목표가 근접 (1% 이내)</span>'
+    : '<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">지켜보는 중</span>';
+  const diff = last && i.target_price ? last.price - i.target_price : null;
+  const first = i.history[0]?.price, chg = last && first && i.history.length > 1 ? last.price - first : null;
+  const color = t.trend === '하락' ? '#006c4a' : t.trend === '상승' ? '#ba1a1a' : '#76777f';
+  const open = S.open[i.id], E = S.edit === i.id;
+  return `<article class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-space-md relative overflow-hidden ${i.active ? '' : 'opacity-70'}" data-card="${i.id}">
+${accent ? `<div class="absolute top-0 left-0 right-0 h-1.5 ${accent}"></div>` : ''}
+<div><div class="flex items-center justify-between gap-space-sm flex-wrap"><div class="flex items-center gap-1.5 flex-wrap"><span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface">${KIND[i.kind] || i.kind}</span>${chip}</div><span class="font-mono text-outline font-body-sm text-body-sm truncate max-w-[50%]" title="${esc(i.query)}">${i.kind === 'search' ? '검색어: ' + esc(i.query) : 'PCODE ' + esc((last?.url || i.query).match(/pcode=(\d+)/)?.[1] || '')}</span></div>
+<div class="mt-space-md flex gap-space-md items-start"><div class="w-20 h-20 rounded-xl bg-surface-container-low shrink-0 overflow-hidden relative shadow-inner flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[32px]">${i.kind === 'aladin' ? 'menu_book' : 'storefront'}</span></div>
+<div class="flex-1 min-w-0"><h3 class="font-headline-md text-headline-md font-bold text-on-surface truncate" title="${esc(last?.name || i.label)}">${esc(i.label)}</h3><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate" title="${esc(last?.name || '')}">${last ? esc(last.name) : '아직 확인한 상품 없음'}</p>
+<div class="mt-2 flex flex-wrap items-center gap-space-sm">${last?.shops ? `<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface">판매처 ${last.shops}곳</span>` : ''}${last?.price_ship ? `<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm ${last.price_ship > last.price ? 'text-error' : 'text-on-surface'}" title="다나와가 주는 배송비 포함 최저가. 목표가 비교는 최저가(배송비 제외)로 합니다.">배송비 포함 ${last.price_ship.toLocaleString()}원${last.price_ship > last.price ? ` (+${(last.price_ship - last.price).toLocaleString()})` : ''}</span>` : ''}${i.include?.length ? `<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface">포함 ${esc(i.include.join(' '))}</span>` : ''}<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-outline" title="${esc(i.exclude.join(' '))}">제외 ${i.exclude.length}개</span></div></div></div>
+<div class="mt-space-lg p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div><div class="font-label-sm text-label-sm text-on-surface-variant">지금 최저가${i.target_price ? ` (목표 ${won(i.target_price)})` : ' (목표가 없음)'}</div><div class="flex flex-wrap items-baseline gap-space-xs mt-0.5"><span class="font-metric-display text-metric-display font-extrabold ${i.below_target ? 'text-secondary' : 'text-on-surface'}">${last ? won(last.price) : '—'}</span>${diff != null ? `<span class="px-2 py-0.5 rounded-full ${diff <= 0 ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-high text-on-surface'} font-label-sm text-label-sm font-bold">${diff <= 0 ? '목표보다 ' + won(-diff) + ' 쌈' : '목표까지 ' + won(diff) + ` (${(diff / i.target_price * 100).toFixed(1)}%)`}</span>` : ''}</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">${last ? `확인 ${ago(last.ts)} · 최저 기록 ${won(i.lowest)}${chg != null ? ` · 처음보다 ${chg <= 0 ? '−' : '+'}${won(Math.abs(chg))}` : ''}` : ''}</div></div>
+<div class="flex flex-col items-end"><div class="flex items-center gap-1 font-label-sm text-label-sm" style="color:${color}"><span class="material-symbols-outlined text-[15px]">${t.trend === '하락' ? 'trending_down' : t.trend === '상승' ? 'trending_up' : 'horizontal_rule'}</span><span>${esc(t.trend || '')}</span></div><div class="w-36 h-10 mt-1 flex items-center justify-end">${spark(i.history, color)}</div><div class="font-body-sm text-body-sm text-outline text-right max-w-[12rem]">${esc(t.detail || '')}</div></div></div>
+<div class="mt-space-sm px-space-sm py-2 rounded-lg bg-surface-container font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between gap-2"><div class="flex items-center gap-1.5 truncate"><span class="material-symbols-outlined text-[16px] ${la ? 'text-secondary' : 'text-outline'}">${la ? 'notifications_active' : 'notifications_off'}</span><span class="truncate">${la ? `${COND[la.condition] || la.condition} 알림 보냄 (${la.ts.slice(5, 16).replace('T', ' ')})` : `알림 조건: ${[i.target_price && '목표가', i.drop_abs && won(i.drop_abs) + '↓', i.drop_pct && i.drop_pct + '%↓'].filter(Boolean).join(' · ')}`}</span></div><span class="font-mono text-outline shrink-0 font-label-sm text-label-sm">${coolLeft ? `중복 방지 ${Math.floor(coolLeft / 3600)}시간 ${Math.floor(coolLeft % 3600 / 60)}분 남음` : ''}</span></div>
+${E ? `<div class="mt-space-sm p-space-sm rounded-lg bg-surface-container-low grid grid-cols-1 sm:grid-cols-3 gap-2 font-label-sm text-label-sm"><label class="flex flex-col gap-1">목표가 (원)<input class="px-2 py-1 rounded bg-surface-container-lowest" data-ef="target_price" value="${i.target_price ?? ''}"/></label><label class="flex flex-col gap-1">% 하락<input class="px-2 py-1 rounded bg-surface-container-lowest" data-ef="drop_pct" value="${i.drop_pct ?? ''}"/></label><label class="flex flex-col gap-1">원 하락<input class="px-2 py-1 rounded bg-surface-container-lowest" data-ef="drop_abs" value="${i.drop_abs ?? ''}"/></label><div class="sm:col-span-3 flex flex-wrap justify-end gap-2"><button class="px-3 py-1 rounded bg-surface-container-high" data-active="${i.id}" type="button">${i.active ? '감시 멈추기' : '다시 감시'}</button><button class="px-3 py-1 rounded bg-surface-container-high" data-editcancel="1" type="button">닫기</button><button class="px-3 py-1 rounded bg-primary text-on-primary" data-save="${i.id}" type="button">저장</button></div></div>` : ''}
+${open ? `<div class="mt-space-sm p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1 max-h-72 overflow-y-auto font-body-sm text-body-sm">${(S.cands[i.id] || []).map((c, k) => `<a class="flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-surface-container ${k === 0 ? 'font-semibold' : ''}" href="${esc(c.url)}" rel="noopener" target="_blank"><span class="truncate" title="${esc(c.spec || '')}">${esc(c.name)}</span><span class="shrink-0">${won(c.price)}</span></a>`).join('') || '후보 없음'}</div>` : ''}</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-sm"><div class="flex flex-wrap items-center gap-space-xs"><button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" data-cands="${i.id}" type="button"><span>후보 ${i.candidates_n}개 ${open ? '접기' : '보기'}</span><span class="material-symbols-outlined text-[16px]">${open ? 'expand_less' : 'expand_more'}</span></button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest font-label-sm text-label-sm text-on-surface transition-colors flex items-center gap-1" data-alt="${i.id}" type="button"><span class="material-symbols-outlined text-[16px] text-secondary">compare</span><span>더 싼 대안</span></button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high font-label-sm text-label-sm text-on-surface flex items-center gap-1" data-edit="${i.id}" type="button"><span class="material-symbols-outlined text-[16px]">edit</span><span>수정</span></button></div>
+<div class="flex items-center gap-space-xs"><button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high font-label-sm text-label-sm text-on-surface disabled:opacity-60" data-check="${i.id}" type="button">지금 확인</button>${last ? `<a class="px-space-md py-2 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-md text-label-md flex items-center gap-1 shadow-sm transition-all" href="${esc(last.url)}" rel="noopener" target="_blank"><span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span><span>최저가 페이지</span></a>` : ''}</div></div></article>`;
+}
+
+function renderCards() {
+  const sort = $('#sort').value;
+  const gap = i => i.last && i.target_price ? (i.last.price - i.target_price) / i.target_price : 9e9;
+  const drop = i => i.history.length > 1 ? i.history[0].price - i.last.price : -9e9;
+  const L = [...S.items].sort((a, b) => (b.active - a.active) || (sort === 'target' ? gap(a) - gap(b) : sort === 'drop' ? drop(b) - drop(a) : b.id - a.id));
+  $('#listCount').textContent = `${S.items.filter(i => i.active).length}개 감시${S.items.some(i => !i.active) ? ` · 멈춤 ${S.items.filter(i => !i.active).length}` : ''}`;
+  $('#cards').innerHTML = L.map(card).join('') || '<div class="md:col-span-2 p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm text-on-surface-variant flex items-center gap-space-sm"><span class="material-symbols-outlined text-[28px] text-outline">inventory_2</span><span>아직 지켜보는 상품이 없습니다. 위 <b>가격 감시 등록</b>에서 부탁 문장 · 상품 이름 · 주소를 넣으면 바로 한 번 확인합니다.</span></div>';
+  $('#alertList').innerHTML = S.alerts.map(a => `<div class="flex flex-wrap items-center justify-between gap-2 px-2 py-1.5 rounded bg-surface-container-low font-body-sm text-body-sm"><span><b>${esc(a.label || '#' + a.item_id)}</b> · ${COND[a.condition] || esc(a.condition)} · ${won(a.price)}</span><span class="text-outline">${esc(a.ts.replace('T', ' ').slice(0, 16))} · ${esc(Object.entries(JSON.parse(a.channels || '{}')).map(([k, v]) => `${k} ${v}`).join(', '))}</span></div>`).join('') || '<p class="font-body-sm text-body-sm text-outline">보낸 알림이 없습니다.</p>';
+  /* 대안 고르기 */
+  const cur = $('#altItem').value;
+  $('#altItem').innerHTML = S.items.filter(i => i.last).map(i => `<option value="${i.id}" ${String(i.id) === cur ? 'selected' : ''}>${esc(i.label)}</option>`).join('') || '<option value="">확인한 상품 없음</option>';
+  $('#altGo').disabled = !S.items.some(i => i.last);
+  $('#simBadge').textContent = `유사도 ${S.status?.rules?.sim_min ?? ''} 이상 · 기준보다 쌈`;
+  altBaseOptions();
+}
+
+async function altBaseOptions() {
+  const id = +$('#altItem').value, it = S.items.find(i => i.id === id);
+  if (!it || it.kind !== 'search') { $('#altBase').classList.add('hidden'); return; }
+  if (!S.cands[id]) S.cands[id] = (await api('/api/candidates/' + id)).items;
+  $('#altBase').classList.remove('hidden');
+  $('#altBase').innerHTML = '<option value="">기준: 후보 중 가장 비싼 것 (강의와 같음)</option>' + S.cands[id].map(c => `<option value="${esc(c.pcode)}">${esc(c.name.slice(0, 40))} · ${won(c.price)}</option>`).join('');
+}
+
+async function runAlts() {
+  const id = +$('#altItem').value; if (!id) return;
+  $('#altGo').disabled = true; $('#altCards').innerHTML = '<p class="text-on-surface-variant font-body-sm text-body-sm">계산 중… (상품 주소로 넣은 상품은 다나와를 한 번 검색합니다)</p>';
+  try {
+    const r = await api(`/api/alternatives/${id}?base=${encodeURIComponent($('#altBase').value || '')}`);
+    const b = r.base;
+    $('#altCards').innerHTML = `<div class="lg:col-span-2 px-space-md py-2 rounded-xl bg-surface-container-low font-body-sm text-body-sm flex flex-wrap items-center gap-2"><span class="text-on-surface-variant">기준 상품:</span><b>${esc(b.name)}</b><span class="text-on-surface-variant">(${won(b.price)})</span><span class="text-outline">· 후보 ${r.pool}개 중</span></div>`
+      + (r.alternatives.map((a, k) => `<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-space-md"><div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-space-xs min-w-0"><span class="px-2 py-0.5 rounded-md ${k ? 'bg-surface-container-high text-on-surface' : 'bg-secondary text-on-secondary'} font-label-sm text-label-sm font-bold">대안 ${k + 1}</span><span class="font-label-sm text-label-sm text-on-surface font-semibold r-wrap">${esc(a.name)}</span></div><div class="flex items-center gap-1 px-2 py-0.5 rounded-full ${k ? 'bg-surface-container-high text-on-surface' : 'bg-secondary-container text-on-secondary-container'} font-label-sm text-label-sm font-bold"><span>유사도 ${a.similarity.toFixed(2)}</span></div></div>
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container-lowest flex flex-wrap items-center justify-between gap-2"><div><span class="font-body-sm text-body-sm text-on-surface-variant">대안 최저가</span><div class="font-headline-lg text-headline-lg font-bold text-on-surface">${won(a.price)}</div></div><div class="text-right"><span class="font-label-sm text-label-sm text-secondary font-bold">기준보다</span><div class="font-headline-lg text-headline-lg font-extrabold text-secondary">-${won(a.saving)}</div></div></div>
+<div class="mt-space-md flex flex-col gap-1.5 text-on-surface font-body-sm text-body-sm"><div class="flex items-start justify-between gap-2 py-1 border-b border-surface-container"><span class="text-on-surface-variant shrink-0">기준에만 있는 스펙</span><span class="font-semibold text-right r-wrap">${a.only_base.map(esc).join(' · ') || '없음'}</span></div><div class="flex items-start justify-between gap-2 py-1"><span class="text-on-surface-variant shrink-0">대안에만 있는 스펙</span><span class="font-semibold text-right text-secondary r-wrap">${a.only_alt.map(esc).join(' · ') || '없음'}</span></div></div></div>
+<a class="w-full py-2.5 rounded-lg ${k ? 'bg-surface-container hover:bg-surface-container-high text-on-surface' : 'bg-primary hover:bg-primary-container text-on-primary'} font-label-md text-label-md transition-colors flex items-center justify-center gap-1 shadow-sm" href="${esc(a.url)}" rel="noopener" target="_blank"><span>대안 ${k + 1} ${S.status?.demo ? '(가상 상품 · 페이지 없음)' : '다나와 페이지'}</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div>`).join('') || `<div class="lg:col-span-2 p-space-md rounded-xl bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant">기준보다 싸면서 유사도 ${S.status?.rules?.sim_min} 이상인 후보가 없습니다.</div>`);
+  } catch (e) { $('#altCards').innerHTML = `<p class="text-error font-body-sm text-body-sm">대안을 찾지 못했습니다: ${esc(e.message)}</p>`; }
+  $('#altGo').disabled = false;
+}
+
+/* ───────── 점검 ───────── */
+function renderDiag() {
+  const L = S.status?.last_check, st = S.status || {};
+  $('#diagTitle').textContent = L ? `시스템 점검 (${L.passed}/${(L.passed ?? 0) + (L.failed ?? 0)} ${L.failed ? '— 실패 있음' : 'PASS'})` : '시스템 점검 (_점검.py) — 기록 없음';
+  $('#diagDot').className = `w-3 h-3 rounded-full ${!L ? 'bg-outline-variant' : L.failed ? 'bg-error' : 'bg-secondary'}`;
+  const G = {}; (L?.items || []).forEach(x => { (G[x.group] = G[x.group] || {ok: 0, n: 0}); G[x.group].n++; G[x.group].ok += x.ok; });
+  $('#groups').innerHTML = Object.entries(G).map(([g, c]) => `<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1"><div class="flex items-center justify-between gap-1"><span class="text-on-surface-variant truncate" title="${esc(g)}">${esc(g)}</span><span class="${c.ok === c.n ? 'text-secondary' : 'text-error'} font-bold">${c.ok}/${c.n}</span></div><div class="w-full h-1 ${c.ok === c.n ? 'bg-secondary' : 'bg-error'} rounded-full"></div></div>`).join('') || '<p class="col-span-full font-body-sm text-body-sm text-outline">아직 화면에서 돌린 점검이 없습니다. <b>점검 돌리기</b>를 누르면 임시 DB 로 실제로 돌립니다 (사이트 확인은 인터넷, 20초 안팎).</p>';
+  $('#termMeta').textContent = L ? `${L.at} · 종료 코드 ${L.code}` : '';
+  $('#term').innerHTML = L ? esc(L.output || (L.items || []).map(x => `${x.ok ? '✔' : '✘'} ${x.name}`).join('\n')).replace(/✔/g, '<span class="text-secondary-fixed-dim">✔</span>').replace(/✘/g, '<span class="text-error-container">✘</span>') : '<span class="text-on-primary-container">아직 출력 없음</span>';
+  const T = st.task || {};
+  $('#sched').innerHTML = `<div>작업 이름 <code class="font-mono">ShopPriceCheck</code>: ${T.exists ? `<b class="text-secondary">등록됨</b>${T.next ? ` · 다음 실행 ${esc(T.next)}` : ''}` : T.exists === false ? '<b class="text-on-surface">등록 안 됨</b>' : '확인 못 함'}</div>
+<div class="flex flex-wrap items-center gap-2">${T.exists ? '<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm" id="taskOff" type="button">매일 확인 끄기 (예약 작업 지우기)</button>' : '<label class="flex items-center gap-1">매일 <input class="w-20 px-1.5 py-0.5 rounded bg-surface-container-lowest border-0 font-mono" id="taskAt" type="time" value="09:00"/> 에</label><button class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold" id="taskOn" type="button">창을 닫아도 매일 확인하기 (예약 작업 등록)</button>'}<span class="text-error" id="taskErr"></span></div>
+<div><code class="font-mono">check_all.bat</code> → <code class="font-mono">python src\\agent.py check</code> → <code class="font-mono">data\\check.log</code></div>
+<div class="text-error">2026-11-06: check_all.bat 안의 <code class="font-mono">src\\agent.py</code> 가 제어 문자로 깨져 <code class="font-mono">srcgent.py</code> 를 부르고 있어 고쳤습니다 (등록하기 전이라 실패한 적은 없음).</div>
+${st.daily_log ? `<pre class="font-mono text-[11px] bg-surface-container-lowest p-2 rounded r-pre max-h-40 overflow-auto">${esc(st.daily_log)}</pre>` : '<div class="text-outline">check.log 없음 — 아직 한 번도 안 돎</div>'}`;
+  const taskDo = async on => { try { const r = await post('/api/task', {on, at: $('#taskAt')?.value}); S.status.task = r.task; renderDiag(); } catch (e) { $('#taskErr').textContent = e.message; } };
+  if ($('#taskOn')) $('#taskOn').onclick = () => taskDo(true);
+  if ($('#taskOff')) $('#taskOff').onclick = () => taskDo(false);
+  const fx = S.notes?.fixes || [];
+  $('#fixTitle').textContent = `만들면서 고친 ${fx.length}가지 (README)`;
+  $('#fixes').innerHTML = fx.map((f, i) => `<details class="rounded-lg bg-surface-container-lowest p-2" ${i < 1 ? 'open' : ''}><summary class="cursor-pointer font-label-sm text-label-sm text-on-surface r-wrap">${md(f.problem)}</summary><p class="mt-1 font-body-sm text-body-sm text-on-surface-variant r-wrap"><span class="text-error font-semibold">원인 </span>${md(f.cause)}</p><p class="font-body-sm text-body-sm text-on-surface-variant r-wrap"><span class="text-secondary font-semibold">고친 방법 </span>${md(f.fix)}</p></details>`).join('');
+  $('#limits').innerHTML = (S.notes?.limits || []).map(x => `<div class="p-2 rounded bg-surface-container-lowest font-body-sm text-body-sm text-on-surface-variant r-wrap">${md(x)}</div>`).join('');
+}
+
+/* ───────── 이벤트 ───────── */
+async function refresh() { const [st, it] = await Promise.all([api('/api/status'), api('/api/items')]); S.status = st; S.items = it.items; S.alerts = it.alerts; renderTop(); renderCards(); renderDiag(); }
+document.addEventListener('click', async e => {
+  const t = e.target;
+  const eb = t.closest('[data-eng]'); if (eb) { const sel = $('#engine'); sel.value = eb.dataset.eng; sel.dispatchEvent(new Event('change')); return; }
+  const nk = t.closest('[data-needkey]'); if (nk) { const id = nk.dataset.needkey; $('#addError').innerHTML = `${SHORT[id]} 키가 없습니다. 이 폴더의 <code>.env.example</code> 을 <code>.env</code> 로 복사해 <code>${KEY_NAME[id]}=</code> 줄 앞의 <code>#</code> 을 지우고 키를 넣은 뒤, 검은 서버 창을 닫고 <code>쇼핑 에이전트 실행.bat</code> 으로 다시 켜세요. 이 엔진을 고르면 부탁 문장이 그 회사로 보내집니다.`; $('#addError').classList.remove('hidden'); location.hash = '#add'; return; }
+  const ex = t.closest('[data-ex]'); if (ex) { $('#q').value = ex.dataset.ex; $('#q').focus(); return; }
+  const ca = t.closest('[data-checkall]'); if (ca) { await runCheck(null, $$('[data-checkall]')); return; }
+  const c1 = t.closest('[data-check]'); if (c1) { await runCheck(+c1.dataset.check, [c1]); return; }
+  const cd = t.closest('[data-cands]'); if (cd) { const id = +cd.dataset.cands; S.open[id] = !S.open[id]; if (S.open[id] && !S.cands[id]) S.cands[id] = (await api('/api/candidates/' + id)).items; renderCards(); return; }
+  const al = t.closest('[data-alt]'); if (al) { $('#altItem').value = al.dataset.alt; await altBaseOptions(); location.hash = '#alts'; runAlts(); return; }
+  const ed = t.closest('[data-edit]'); if (ed) { S.edit = S.edit === +ed.dataset.edit ? null : +ed.dataset.edit; renderCards(); return; }
+  if (t.closest('[data-editcancel]')) { S.edit = null; renderCards(); return; }
+  const sv = t.closest('[data-save]'); if (sv) { const box = sv.closest('[data-card]'); const body = {}; box.querySelectorAll('[data-ef]').forEach(x => { body[x.dataset.ef] = x.value.replace(/,/g, ''); }); await post('/api/item/' + sv.dataset.save, body); S.edit = null; await refresh(); return; }
+  const ac = t.closest('[data-active]'); if (ac) { const it = S.items.find(i => i.id === +ac.dataset.active); await post('/api/item/' + it.id, {active: !it.active}); S.edit = null; await refresh(); return; }
+  if (t.closest('[data-selfcheck]')) { const b = $$('[data-selfcheck]'); b.forEach(x => { x.disabled = true; x.textContent = '점검 중… (20초 안팎)'; }); try { await post('/api/selfcheck'); } catch (x) { $('#term').textContent = '점검을 돌리지 못했습니다: ' + x.message; } b.forEach(x => { x.disabled = false; x.textContent = '점검 돌리기'; }); await refresh(); return; }
+});
+async function runCheck(id, btns) {
+  btns.forEach(b => { b.disabled = true; b.dataset.l = b.innerHTML; b.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>확인 중…</span>'; });
+  try { const r = await post('/api/check', id ? {id} : {}); const j = await waitJob(r.id, p => { if (p) btns.forEach(b => { b.innerHTML = `<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>${esc(p)}</span>`; }); }); if (j.error) alertBox(j.error); else { const bad = (j.result || []).filter(x => x.error); if (bad.length) alertBox(bad.map(x => `#${x.item}: ${x.error}`).join(' / ')); } }
+  catch (e) { alertBox(e.message); }
+  btns.forEach(b => { b.disabled = false; b.innerHTML = b.dataset.l; });
+  S.cands = {}; await refresh();
+}
+function alertBox(m) { $('#addError').textContent = '확인 중 문제: ' + m; $('#addError').classList.remove('hidden'); }
+document.addEventListener('change', async e => {
+  if (e.target.id === 'autoToggle' || e.target.id === 'autoHours') { const on = $('#autoToggle').checked; await post('/api/settings', {auto_hours: on ? +$('#autoHours').value : 0}); await refresh(); }
+});
+$('#sort').onchange = renderCards;
+$('#altItem').onchange = altBaseOptions;
+$('#altGo').onclick = runAlts;
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') $('#addBtn').click(); });
+$('#asideOpen').onclick = () => { $('#aside').classList.remove('hidden'); $('#aside').classList.add('flex'); };
+$('#asideClose').onclick = () => { $('#aside').classList.add('hidden'); $('#aside').classList.remove('flex'); };
+function route() {
+  const h = location.hash.slice(1) || 'watch';
+  $$('#nav [data-nav]').forEach(a => { const on = a.dataset.nav === h; a.className = `flex items-center justify-between px-space-md py-3 rounded-lg transition-all ${on ? 'bg-surface-container-highest text-on-surface font-headline-md' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'}`; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const sec = document.getElementById(h); if (sec && READY) sec.scrollIntoView({block: 'start'});
+  $('#aside').classList.add('hidden'); $('#aside').classList.remove('flex');
+}
+window.addEventListener('hashchange', route);
+
+async function init() {
+  const [st, it, notes] = await Promise.all([api('/api/status'), api('/api/items'), api('/api/notes')]);
+  S.status = st; S.items = it.items; S.alerts = it.alerts; S.notes = notes;
+  S.engines = await EnginePicker.mount({onChange: () => { if (READY) renderTop(); }});
+  renderAddMeta(); renderTop(); renderCards(); renderDiag();
+  READY = true; route();
+  setInterval(() => { if (!document.hidden) api('/api/status').then(s => { S.status = s; renderTop(); }).catch(() => {}); }, 60000);
+  document.body.dataset.ready = '1';
+}
+init().catch(e => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="m-4 p-4 rounded bg-error-container text-on-error-container">화면을 불러오지 못했습니다: ${esc(e.message)}</p>`); });
+</script></body></html>

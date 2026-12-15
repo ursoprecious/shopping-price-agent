@@ -1,0 +1,12 @@
+# 이 컴퓨터에는 전부 깔려 있습니다 (2026-10-30 확인). 새로 설치한 것 없음.
+requests
+beautifulsoup4
+lxml
+scikit-learn         # TF-IDF · 코사인 유사도 (대안 추천)
+numpy                # 추세 기울기
+langchain-core
+langchain-openai     # ChatOpenAI — 엔진 Ollama(로컬 주소) · OpenAI · Gemini(OpenAI 호환 주소)
+pydantic
+python-dotenv
+flask
+anthropic            # Claude 엔진을 고를 때만 (0.122.0 에서 시험). OpenAI · Gemini 는 langchain-openai 로
